@@ -1,0 +1,21 @@
+# Pipeline configuration. Paths relative to the repo root.
+
+data:
+  processed_dir: data/processed
+  artifacts_dir: data/artifacts
+  n_items: 200
+  n_sessions: 8000
+  seed: 42
+
+recs:
+  test_frac: 0.2
+  top_k: 5
+
+bandit:
+  true_ctrs: [0.02, 0.025, 0.03, 0.035, 0.04, 0.05, 0.06, 0.09]
+  horizon: 20000
+  reps: 20
+  epsilon: 0.1
+
+eval:
+  experiment_name: streamcart
