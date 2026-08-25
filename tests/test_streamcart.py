@@ -12,7 +12,9 @@ def test_generator_follows_planted_kernel(sessions):
     transitions = np.zeros_like(kernel)
     for _, session in df.groupby("session_id"):
         items = session.sort_values("position")["item"].to_numpy()
-        for a, b in zip(items[:-1], items[1:], strict=False):
+        import itertools
+
+        for a, b in itertools.pairwise(items):
             transitions[a, b] += 1
     row_sums = transitions.sum(axis=1, keepdims=True)
     observed = transitions / np.maximum(row_sums, 1)
