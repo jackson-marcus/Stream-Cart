@@ -17,8 +17,6 @@
 
 </div>
 
-> **Portfolio project.** Built to demonstrate recommendation baselines, bandit methodology, and a table-driven simulation pattern on synthetic clickstream data. Not hardened for production use.
-
 ---
 
 ## The problem
